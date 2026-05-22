@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bio-calculus in Food Security: Paddy Growth Derivatives</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0b0f19;
+        }
+        .heading-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .mono-font {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #334155;
+        }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen flex flex-col justify-between selection:bg-emerald-500/30 selection:text-emerald-300">
+
+    <!-- Header -->
+    <header class="border-b border-slate-800/80 bg-slate-950/60 backdrop-blur-md sticky top-0 z-50 px-4 py-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="p-2.5 bg-emerald-950/60 border border-emerald-500/30 rounded-xl shadow-inner shadow-emerald-500/10">
+                    <!-- Rice/Wheat SVG Icon -->
+                    <svg class="w-8 h-8 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l-.707.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 2v6M12 16v6M5.22 8.22l4.56 4.56M14.22 11.22l4.56 4.56M2 12h6M16 12h6" />
+                    </svg>
+                </div>
+                <div>
+                    <span class="text-xs font-semibold tracking-widest text-emerald-400 uppercase mono-font">SFM: Food Security Bioscience</span>
+                    <h1 class="text-xl sm:text-2xl font-bold heading-font text-white flex items-center gap-2">
+                        PaddyCalculus <span class="text-xs bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded-full mono-font font-normal">v1.2-Beta</span>
+                    </h1>
+                </div>
+            </div>
+            
+            <div class="flex flex-wrap items-center gap-3 justify-center">
+                <div class="text-right hidden lg:block">
+                    <p class="text-xs text-slate-400">Target Scenario</p>
+                    <p class="text-sm font-medium text-emerald-300">MR297 Aerobic Rice Variety (Kedah Plains)</p>
+                </div>
+                <span class="h-6 w-[1px] bg-slate-800 hidden lg:block"></span>
+                <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-900 border border-slate-800 text-slate-300 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Malaysia Security Standard
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8 flex-grow w-full grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Left Side: Context, Formulas & Educational Narrative (5 Columns) -->
+        <section class="lg:col-span-5 flex flex-col gap-6">
+            
+            <!-- Beautiful Illustrative Card representing Malaysian Paddy Field Innovations -->
+            <div class="relative overflow-hidden rounded-2xl border border-emerald-900/40 bg-gradient-to-b from-emerald-950/40 to-slate-950 p-6 shadow-xl shadow-emerald-950/20">
+                <!-- Color Splash -->
+                <div class="absolute -right-12 -top-12 w-48 h-48 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -left-12 -bottom-12 w-48 h-48 bg-amber-500/5 rounded-full blur-3xl pointer-events-none"></div>
+                
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-emerald-400/10 border border-emerald-400/20 text-emerald-300 mb-4">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Scenario Focus
+                </span>
+                
+                <h2 class="text-2xl font-bold text-white heading-font mb-2">Smart Aerobic Cultivation</h2>
+                <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                    As water scarcity threatens traditional flooded paddies in Kedah and Perlis, Malaysia's agrofood policy transitions towards <strong>Aerobic Rice Varieties (MR297)</strong>. This biological model tracks the biomass growth over a 16-week cycle. By calculating the 1st derivative of this curve, researchers pinpoint the peak physiological growth rate to optimize nitrogenous fertilizer dosing.
+                </p>
+                
+                <!-- Crop Status Metrics -->
+                <div class="grid grid-cols-3 gap-3 border-t border-slate-800/80 pt-4">
+                    <div class="bg-slate-900/60 p-2.5 rounded-xl border border-slate-800">
+                        <p class="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">Max Yield</p>
+                        <p class="text-sm font-bold text-emerald-400 mt-0.5">7.5 t/ha</p>
+                    </div>
+                    <div class="bg-slate-900/60 p-2.5 rounded-xl border border-slate-800">
+                        <p class="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">Inflection</p>
+                        <p class="text-sm font-bold text-amber-400 mt-0.5">Week 8.0</p>
+                    </div>
+                    <div class="bg-slate-900/60 p-2.5 rounded-xl border border-slate-800">
+                        <p class="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">Maturity</p>
+                        <p class="text-sm font-bold text-sky-400 mt-0.5">16 Weeks</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mathematical Modeling & Derivatives Card -->
+            <div class="rounded-2xl border border-slate-800 bg-slate-950/80 p-6 shadow-xl">
+                <h3 class="text-lg font-semibold text-white heading-font mb-4 flex items-center gap-2">
+                    <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-bold mono-font">f</span>
+                    The Bio-Mathematical Model
+                </h3>
+                
+                <p class="text-xs text-slate-400 leading-relaxed mb-4">
+                    The growth pattern follows a modified three-parameter <strong>Logistic Sigmoid Growth Model</strong>, mapping biomass $f(x)$ in metric tons per hectare ($t/ha$) against time $x$ in weeks.
+                </p>
+
+                <!-- Equation Display 1: Cumulative Growth -->
+                <div class="bg-slate-900/80 rounded-xl p-4 border border-slate-800 mb-4 hover:border-slate-700 transition">
+                    <span class="text-[10px] text-emerald-400 uppercase font-semibold tracking-wider block mb-2">Cumulative Biomass Function: f(x)</span>
+                    <div class="text-center py-2 bg-slate-950/50 rounded-lg border border-slate-900 overflow-x-auto">
+                        <code class="text-emerald-300 font-semibold text-sm sm:text-base select-all px-2">
+                            f(x) = L / (1 + e<sup>-k(x - x<sub>0</sub>)</sup>)
+                        </code>
+                    </div>
+                    <div class="mt-3 grid grid-cols-2 gap-x-4 gap-y-1 text-xs text-slate-400">
+                        <div>• Carrying Capacity <span class="text-slate-200 font-medium font-mono">(L)</span> = <span class="text-emerald-400 font-mono font-bold">7.5 t/ha</span></div>
+                        <div>• Inflection Week <span class="text-slate-200 font-medium font-mono">(x₀)</span> = <span class="text-amber-400 font-mono font-bold">8.0 weeks</span></div>
+                        <div>• Specific Growth Rate <span class="text-slate-200 font-medium font-mono">(k)</span> = <span class="text-sky-400 font-mono font-bold">0.55 wk⁻¹</span></div>
+                        <div>• Age <span class="text-slate-200 font-medium font-mono">(x)</span> = <span class="text-slate-300 font-mono">[0, 16] weeks</span></div>
+                    </div>
+                </div>
+
+                <!-- Equation Display 2: The Derivative -->
+                <div class="bg-slate-900/80 rounded-xl p-4 border border-slate-800 hover:border-slate-700 transition">
+                    <span class="text-[10px] text-indigo-400 uppercase font-semibold tracking-wider block mb-2">First Derivative (Instantaneous Growth Rate): f'(x)</span>
+                    <div class="text-center py-2 bg-slate-950/50 rounded-lg border border-slate-900 overflow-x-auto">
+                        <code class="text-indigo-300 font-semibold text-sm sm:text-base select-all px-2">
+                            f'(x) = k · f(x) · [1 - f(x)/L]
+                        </code>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed mt-3">
+                        Using the chain rule, the derivative expresses daily/weekly crop expansion rate in <strong>t/ha/week</strong>. Agronomists seek the point where the second derivative $f''(x) = 0$, meaning $f'(x)$ is maximized.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Authentic Data Sources Accordion -->
+            <div class="rounded-2xl border border-slate-800 bg-slate-950/50 p-5">
+                <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Authentic Science & Policy Sources</h4>
+                <div class="space-y-2 text-xs">
+                    <a href="https://www.kpkm.gov.my" target="_blank" class="flex items-center justify-between p-2 rounded-lg bg-slate-900/50 border border-slate-800/80 hover:bg-slate-800/50 hover:border-slate-700 transition text-slate-300">
+                        <span class="truncate">National Food Security Policy 2030 (KPKM)</span>
+                        <span class="text-emerald-400 shrink-0 font-mono text-[10px]">kpkm.gov.my ↗</span>
+                    </a>
+                    <a href="https://www.mardi.gov.my" target="_blank" class="flex items-center justify-between p-2 rounded-lg bg-slate-900/50 border border-slate-800/80 hover:bg-slate-800/50 hover:border-slate-700 transition text-slate-300">
+                        <span class="truncate">MARDI Rice Cultivation Systems (Aerobic Yields)</span>
+                        <span class="text-emerald-400 shrink-0 font-mono text-[10px]">mardi.gov.my ↗</span>
+                    </a>
+                    <a href="https://www.bnm.gov.my" target="_blank" class="flex items-center justify-between p-2 rounded-lg bg-slate-900/50 border border-slate-800/80 hover:bg-slate-800/50 hover:border-slate-700 transition text-slate-300">
+                        <span class="truncate">BNM Box Article: Closing the Food Gap (SSR Metrics)</span>
+                        <span class="text-emerald-400 shrink-0 font-mono text-[10px]">bnm.gov.my ↗</span>
+                    </a>
+                </div>
+            </div>
+            
+        </section>
+        
+        <!-- Right Side: Graphic Visualizer & Interactive Output Dashboard (7 Columns) -->
+        <section class="lg:col-span-7 flex flex-col gap-6">
+            
+            <!-- Graphic Container Card -->
+            <div class="rounded-2xl border border-slate-800 bg-slate-950 p-4 sm:p-6 shadow-2xl relative">
+                <!-- Glowing Accent Circles -->
+                <div class="absolute right-10 bottom-10 w-44 h-44 bg-indigo-500/5 rounded-full blur-3xl pointer-events-none"></div>
+                
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h3 class="text-lg font-bold text-white heading-font">Live Bioscience Modeling</h3>
+                        <p class="text-xs text-slate-400">Click anywhere on the chart line to analyze instantaneous values.</p>
+                    </div>
+                    <!-- Legend Indicators -->
+                    <div class="flex items-center gap-3 text-xs">
+                        <span class="flex items-center gap-1.5">
+                            <span class="w-3 h-1 bg-emerald-500 rounded"></span> Biomass Yield f(x)
+                        </span>
+                        <span class="flex items-center gap-1.5">
+                            <span class="w-3 h-1 bg-indigo-400 rounded"></span> Growth Rate f'(x)
+                        </span>
+                    </div>
+                </div>
+                
+                <!-- Chart canvas wrapping wrapper to ensure fully responsive layout -->
+                <div class="relative w-full h-[320px] sm:h-[400px]">
+                    <canvas id="growthChart" class="w-full h-full"></canvas>
+                </div>
+                
+                <p class="text-center text-[11px] text-slate-500 mt-3 italic">
+                    Figure 1: Logistic curve of aerobic paddy development alongside its calculated derivative.
+                </p>
+            </div>
+
+            <!-- Dynamic Click Output Node Card -->
+            <div id="dynamicCard" class="rounded-2xl border-2 border-dashed border-slate-800 bg-slate-900/30 p-6 text-center transition-all duration-300">
+                <div id="noSelectionState">
+                    <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-slate-800 border border-slate-700 text-slate-400 mb-3 animate-bounce">
+                        <!-- Crosshair SVG -->
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122" />
+                        </svg>
+                    </div>
+                    <h4 class="text-sm font-semibold text-white">Interactive Rate Analyzer</h4>
+                    <p class="text-xs text-slate-400 mt-1 max-w-md mx-auto">
+                        Click on any data node in the graph above to compute the paddy growth rate, crop status, and mathematical explanation.
+                    </p>
+                </div>
+
+                <div id="activeSelectionState" class="hidden text-left">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+                        <span class="px-2.5 py-1 rounded bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-bold font-mono">
+                            Time Point: Week <span id="outWeek">8.00</span>
+                        </span>
+                        <span class="text-[11px] text-slate-500 mono-font">Calculated Live via Derivative Equation</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Stat Box 1: Biomass -->
+                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800/80">
+                            <p class="text-xs text-slate-400 uppercase tracking-wider">Total Accumulated Biomass [f(x)]</p>
+                            <p class="text-2xl font-bold text-emerald-400 mt-1" id="outBiomass">3.75 t/ha</p>
+                            <span class="text-[10px] text-slate-500 block mt-1">Relative to the maximum capacity of 7.50 t/ha</span>
+                        </div>
+
+                        <!-- Stat Box 2: Growth Rate -->
+                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800/80">
+                            <p class="text-xs text-slate-400 uppercase tracking-wider">Instantaneous Growth Rate [f'(x)]</p>
+                            <p class="text-2xl font-bold text-indigo-400 mt-1" id="outRate">1.03 t/ha/week</p>
+                            <span class="text-[10px] text-slate-500 block mt-1">Change in metric tonnage per week</span>
+                        </div>
+                    </div>
+
+                    <!-- Layman Explanation Box -->
+                    <div class="mt-4 bg-emerald-950/20 border border-emerald-500/30 rounded-xl p-4">
+                        <div class="flex items-start gap-3">
+                            <div class="p-1.5 bg-emerald-950 rounded-lg text-emerald-400 shrink-0">
+                                <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h5 class="text-xs font-bold text-emerald-300 uppercase tracking-wider mb-1">Agrosystem Bioscience Interpretation</h5>
+                                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed" id="outExplanation">
+                                    Loading dynamic explanation...
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-900 bg-slate-950 py-6 text-center text-xs text-slate-500 px-4">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>© 2026 Malaysia Agro-Bioscience Modeling Center. Created for SFM Undergraduates.</p>
+            <div class="flex gap-4">
+                <span class="hover:text-slate-400 transition cursor-pointer">Security Protocol Compliance</span>
+                <span>•</span>
+                <span class="hover:text-slate-400 transition cursor-pointer">Privacy Framework</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- App Logic Script -->
+    <script>
+        // Parameters for our Specific Logistic Sigmoid Model
+        const L = 7.5;      // Carrying Capacity (Maximum biomass in tons/hectare)
+        const x0 = 8.0;    // Inflection point (Week of maximum growth velocity)
+        const k = 0.55;    // Specific growth rate constant
+
+        // Generate mathematical curve points
+        const weeks = [];
+        const biomassData = [];
+        const growthRateData = [];
+
+        // Generating values from week 0 to 16 with high-resolution steps
+        for (let w = 0; w <= 16; w += 0.5) {
+            weeks.push(w);
+            
+            // Logistic Sigmoid Function f(x)
+            const fx = L / (1 + Math.exp(-k * (w - x0)));
+            biomassData.push(fx);
+
+            // Derivative of Logistic Function f'(x) = k * f(x) * (1 - f(x)/L)
+            const fPrime = k * fx * (1 - (fx / L));
+            growthRateData.push(fPrime);
+        }
+
+        // Setup Chart.js Graphic
+        const ctx = document.getElementById('growthChart').getContext('2d');
+        
+        // Gradient fills for visual excellence
+        const greenGradient = ctx.createLinearGradient(0, 0, 0, 300);
+        greenGradient.addColorStop(0, 'rgba(16, 185, 129, 0.45)');
+        greenGradient.addColorStop(1, 'rgba(16, 185, 129, 0.01)');
+
+        const indigoGradient = ctx.createLinearGradient(0, 0, 0, 300);
+        indigoGradient.addColorStop(0, 'rgba(99, 102, 241, 0.35)');
+        indigoGradient.addColorStop(1, 'rgba(99, 102, 241, 0.01)');
+
+        const growthChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: weeks,
+                datasets: [
+                    {
+                        label: 'Total Accumulated Biomass f(x)',
+                        data: biomassData,
+                        borderColor: '#10b981',
+                        borderWidth: 3,
+                        backgroundColor: greenGradient,
+                        fill: true,
+                        tension: 0.3,
+                        pointRadius: 4,
+                        pointHoverRadius: 8,
+                        pointBackgroundColor: '#0b0f19',
+                        pointHoverBackgroundColor: '#10b981',
+                        pointBorderColor: '#10b981',
+                        pointHoverBorderColor: '#fff',
+                        yAxisID: 'y'
+                    },
+                    {
+                        label: 'Instantaneous Growth Velocity f\'(x)',
+                        data: growthRateData,
+                        borderColor: '#818cf8',
+                        borderWidth: 2,
+                        backgroundColor: indigoGradient,
+                        fill: true,
+                        tension: 0.3,
+                        pointRadius: 4,
+                        pointHoverRadius: 8,
+                        pointBackgroundColor: '#0b0f19',
+                        pointHoverBackgroundColor: '#818cf8',
+                        pointBorderColor: '#818cf8',
+                        pointHoverBorderColor: '#fff',
+                        yAxisID: 'y1'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false // Using our own beautiful custom header indicators
+                    },
+                    tooltip: {
+                        backgroundColor: '#1e293b',
+                        titleColor: '#f8fafc',
+                        bodyColor: '#e2e8f0',
+                        borderColor: '#334155',
+                        borderWidth: 1,
+                        padding: 12,
+                        cornerRadius: 10,
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.dataset.label || '';
+                                if (label) {
+                                    label += ': ';
+                                }
+                                if (context.parsed.y !== null) {
+                                    label += context.parsed.y.toFixed(3);
+                                    label += context.datasetIndex === 0 ? ' t/ha' : ' t/ha/week';
+                                }
+                                return label;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        grid: {
+                            color: '#1e293b',
+                            borderColor: '#334155'
+                        },
+                        ticks: {
+                            color: '#94a3b8',
+                            font: {
+                                family: 'JetBrains Mono',
+                                size: 10
+                            }
+                        },
+                        title: {
+                            display: true,
+                            text: 'Paddy Growth Timeline (Weeks)',
+                            color: '#f1f5f9',
+                            font: {
+                                size: 12,
+                                weight: '600'
+                            }
+                        }
+                    },
+                    y: {
+                        type: 'linear',
+                        display: true,
+                        position: 'left',
+                        grid: {
+                            color: '#1e293b',
+                            borderColor: '#334155'
+                        },
+                        ticks: {
+                            color: '#10b981',
+                            font: {
+                                family: 'JetBrains Mono',
+                                size: 10
+                            }
+                        },
+                        title: {
+                            display: true,
+                            text: 'Accumulated Crop Biomass f(x) (t/ha)',
+                            color: '#10b981',
+                            font: {
+                                size: 11,
+                                weight: '600'
+                            }
+                        }
+                    },
+                    y1: {
+                        type: 'linear',
+                        display: true,
+                        position: 'right',
+                        grid: {
+                            drawOnChartArea: false, // avoid overlapping grids
+                            borderColor: '#334155'
+                        },
+                        ticks: {
+                            color: '#818cf8',
+                            font: {
+                                family: 'JetBrains Mono',
+                                size: 10
+                            }
+                        },
+                        title: {
+                            display: true,
+                            text: "Growth Rate f'(x) (t/ha/week)",
+                            color: '#818cf8',
+                            font: {
+                                size: 11,
+                                weight: '600'
+                            }
+                        }
+                    }
+                },
+                onClick: (e) => {
+                    const points = growthChart.getElementsAtEventForMode(e, 'nearest', { intersect: true }, true);
+                    
+                    if (points.length > 0) {
+                        const pointIndex = points[0].index;
+                        const weekVal = weeks[pointIndex];
+                        const fxVal = biomassData[pointIndex];
+                        const fPrimeVal = growthRateData[pointIndex];
+                        
+                        updateDynamicOutput(weekVal, fxVal, fPrimeVal);
+                    }
+                }
+            }
+        });
+
+        // Interactive Output Parser & Explainer Logic
+        function updateDynamicOutput(week, fx, fPrime) {
+            const noSelection = document.getElementById('noSelectionState');
+            const activeSelection = document.getElementById('activeSelectionState');
+            const dynamicCard = document.getElementById('dynamicCard');
+
+            // Toggle card layout state
+            noSelection.classList.add('hidden');
+            activeSelection.classList.remove('hidden');
+            dynamicCard.classList.remove('border-slate-800', 'border-dashed');
+            dynamicCard.classList.add('border-indigo-500/50', 'bg-slate-900/50');
+
+            // Assign numbers
+            document.getElementById('outWeek').innerText = week.toFixed(1);
+            document.getElementById('outBiomass').innerText = fx.toFixed(3) + ' t/ha';
+            document.getElementById('outRate').innerText = fPrime.toFixed(3) + ' t/ha/week';
+
+            // Custom layman interpretation based on biological growth phase of the paddy crop
+            let interpretation = "";
+            if (week <= 3) {
+                interpretation = `This is the **Lag/Establishment Phase**. At Week ${week.toFixed(1)}, the crop is focusing on root establishing. The instantaneous growth rate of ${fPrime.toFixed(3)} t/ha/week is low because solar radiation intercept is minimal. No intensive fertilization is required yet as natural soil reserves suffice.`;
+            } else if (week > 3 && week < 8) {
+                interpretation = `This is the **Early Acceleration Phase**. The growth rate is increasing rapidly to ${fPrime.toFixed(3)} t/ha/week. Tillering is occurring in the MR297 crop. The positive second derivative (f''(x) > 0) signals that you should apply primary nitrogen (Urea) now to fuel this compounding biological expansion.`;
+            } else if (Math.abs(week - 8) <= 0.5) {
+                interpretation = `This is the **Inflection Point / Peak Growth Velocity**. At Week ${week.toFixed(1)}, the crop is growing at its maximum possible biological rate of ${fPrime.toFixed(3)} t/ha/week. The second derivative is exactly zero (f''(x) = 0). Here, the crop consumes soil nutrients at absolute maximum efficiency. This is the optimal window to maximize final grain yield!`;
+            } else if (week > 8 && week <= 12) {
+                interpretation = `This is the **Deceleration Phase**. Total biomass is high (${fx.toFixed(2)} t/ha), but the growth rate is slowing down to ${fPrime.toFixed(3)} t/ha/week. The negative second derivative (f''(x) < 0) shows that resources are transferring from vegetative stems towards grain-filling (panicle development). Do not add vegetative fertilizers.`;
+            } else {
+                interpretation = `This is the **Asymptotic / Maturity Phase**. The crop biomass has plateaued, approaching the Carrying Capacity asymptote of ${L.toFixed(1)} t/ha. The growth velocity is nearly zero (${fPrime.toFixed(3)} t/ha/week) because the rice grains are mature and ripening. Fields are dried ready for mechanical harvest.`;
+            }
+
+            // Replace markdown style markers dynamically with clean text markup
+            document.getElementById('outExplanation').innerHTML = interpretation.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+        }
+    </script>
+</body>
+</html>
